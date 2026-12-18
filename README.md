@@ -28,7 +28,7 @@
 
 ---
 
-##<img src="https://media.giphy.com/media/iY8CRBdQXODJSCERIr/giphy.gif" width="28"> Project Overview
+<img src="https://media.giphy.com/media/iY8CRBdQXODJSCERIr/giphy.gif" width="28"> Project Overview
 
 > **An end-to-end Enterprise Network Topology** simulating multi-branch connectivity, ISP peering via **BGP**, secure **PPP (PAP)** serial links, **Frame Relay** WAN clouds, and redundant Layer 2/Layer 3 switching architectures. click the link : https://drive.google.com/file/d/1accdLH7_3T11SRbgFqmxe5KRtU5MLHG5/view?usp=drive_link
 
