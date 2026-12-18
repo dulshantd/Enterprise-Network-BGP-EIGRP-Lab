@@ -1,0 +1,164 @@
+TORONTO#show running-config
+Building configuration...
+
+Current configuration : 2579 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname TORONTO
+!
+!
+!
+!
+ip dhcp excluded-address 172.16.10.1 172.16.10.10
+ip dhcp excluded-address 172.16.20.1 172.16.20.10
+ip dhcp excluded-address 172.16.30.1 172.16.30.10
+ip dhcp excluded-address 172.16.2.1 172.16.2.10
+ip dhcp excluded-address 172.16.40.1 172.16.40.10
+!
+ip dhcp pool VLAN-10
+ network 172.16.10.0 255.255.255.0
+ default-router 172.16.10.1
+ip dhcp pool VLAN-20
+ network 172.16.20.0 255.255.255.0
+ default-router 172.16.20.1
+ip dhcp pool VLAN-30
+ network 172.16.30.0 255.255.255.0
+ default-router 172.16.30.1
+ip dhcp pool VLAN-1
+ network 172.16.2.0 255.255.255.0
+ default-router 172.16.2.1
+ip dhcp pool VLAN-40
+ network 172.16.40.0 255.255.255.0
+ default-router 172.16.40.1
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524NG6B
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.1
+ encapsulation dot1Q 1 native
+ ip address 172.16.2.1 255.255.255.0
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 172.16.10.1 255.255.255.0
+!
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 172.16.20.1 255.255.255.0
+!
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 172.16.30.1 255.255.255.0
+!
+interface GigabitEthernet0/0.40
+ encapsulation dot1Q 40
+ ip address 172.16.40.1 255.255.255.0
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface FastEthernet0/2/0
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet0/2/1
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet0/2/2
+ switchport mode access
+ switchport nonegotiate
+!
+interface FastEthernet0/2/3
+ switchport mode access
+ switchport nonegotiate
+!
+interface Serial0/3/0
+ no ip address
+ encapsulation frame-relay
+ frame-relay interface-dlci 103
+ clock rate 2000000
+!
+interface Serial0/3/0.102 point-to-point
+ ip address 10.10.201.2 255.255.255.0
+ frame-relay interface-dlci 102
+ ip summary-address eigrp 1 172.16.0.0 255.255.192.0 255
+ clock rate 2000000
+!
+interface Serial0/3/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router eigrp 1
+ network 10.0.0.0
+ network 172.16.0.0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
